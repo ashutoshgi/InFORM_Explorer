@@ -1,0 +1,46 @@
+{
+  "schema": "inform-explorer-public-demo-v1",
+  "generated_at": "2026-11-26T01:04:22.504462+00:00",
+  "mode": "public_demo",
+  "capabilities": {
+    "coverage_map": true,
+    "domain_filters": true,
+    "product_catalog": true,
+    "cluster_map": true,
+    "unusual_map": true,
+    "pca_overlay": true,
+    "precomputed_histories": 9,
+    "live_netcdf_inspector": false,
+    "live_similar_points": false,
+    "live_embedding_hdf5": false
+  },
+  "attribution": [
+    "Basemap: OpenFreeMap (OpenMapTiles / OpenStreetMap contributors)",
+    "Map rendering: MapLibre GL",
+    "Country labels for product naming: Natural Earth admin-0 (public domain)",
+    "InFORM embeddings and displacement series: project scientific archive (curated excerpts only in this pack)"
+  ],
+  "limitations": [
+    "Does not include the 99 GB Float16 embedding archive or original NetCDF products.",
+    "Point inspector works only for precomputed demo histories; other points show an explicit limitation message.",
+    "Similar-points and live HDF5 queries are disabled in public-demo mode."
+  ],
+  "data_files": [
+    "analysis_meta.json",
+    "catalog.json",
+    "cluster_map.geojson",
+    "cluster_summaries.json",
+    "clusters.json",
+    "domain_aggregates.geojson",
+    "embedding_grid_1deg.geojson",
+    "embedding_product_pca.geojson",
+    "explain.json",
+    "histories_index.json",
+    "manifest.json",
+    "product_centers.geojson",
+    "sample_points.geojson",
+    "summary.json",
+    "training_footprints.geojson",
+    "unusual_map.geojson"
+  ]
+}

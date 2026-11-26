@@ -1,0 +1,32 @@
+# Documented ARC eight-corpus inventory (read-only reference for Explorer UI).
+# Source: INFORM_EXPLORER_CONTEXT.md §3 (2026-11-23 inventory builder snapshot).
+# These are NOT fabricated live ARC scans — they reconcile local catalog totals.
+
+schema: inform_arc_inventory_reference_v1
+as_of: "2026-11-23"
+source: "Programs/InFORM_ARC_global_embeddings_v0.4/build_inventory.py reported inventory"
+total_products: 1661
+eligible_measurement_point_records: 574936881
+
+corpora:
+  Urban: 29
+  Delta: 76
+  Snow: 68
+  Galapagos: 1
+  Ganzi_Yushu: 16
+  Arabia_Yemen_Oman: 10
+  COMET_AHB: 885
+  EGMS: 576
+
+# Expected completed archive totals (verified against local manifests when staged).
+embedding_archive_expected:
+  products: 1661
+  float16_rows: 574664482
+
+# Embedding export audit snapshot (2026-11-24 handoff) — not live status.
+# Shown only as a labeled historical reference when EMBEDDINGS_ROOT is unset.
+embedding_audit_snapshot:
+  as_of: "2026-11-24"
+  completed_products: 1263
+  exported_rows: 545754354
+  note: "Handoff audit snapshot; not a live ARC status. Do not present as current unless manifests are staged."

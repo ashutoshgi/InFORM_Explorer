@@ -1,0 +1,24 @@
+.env
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+frontend/node_modules/
+data/samples/*
+!data/samples/.gitkeep
+# Derived layers are rebuilt locally after download
+data/derived/*
+!data/derived/.gitkeep
+# Large local archives (never commit)
+InFORM_Global_Embeddings_F16_v0.4/
+**/InFORM_Global_Embeddings*/
+*.zip
+*.log
+.DS_Store
+.vite/
+.wrangler/

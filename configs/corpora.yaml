@@ -1,0 +1,103 @@
+# Corpus display mapping and local path discovery rules.
+# Internal IDs match ARC inventory; local_globs handle workstation layout differences.
+
+# Cartographic domain colors (muted ColorBrewer-inspired; fixed across light/dark basemaps).
+corpora:
+  Urban:
+    display_domain: Urban
+    color: "#2b6cb0"
+    native_unit_default: cm
+    unit_evidence: "WabInSAR R_TS_den; native cm (no explicit NetCDF units attribute)"
+    arc_directory: Urban_NetCDF
+    local_globs:
+      - "Urban_NetCDF/**/*.nc"
+      - "Urban_NetCDF/**/*.nc4"
+
+  Delta:
+    display_domain: Coastal
+    color: "#2f855a"
+    native_unit_default: cm
+    unit_evidence: "WabInSAR R_TS_den; native cm"
+    arc_directory: Delta_NetCDF
+    local_globs:
+      - "Delta_NetCDF/**/*.nc"
+      - "Delta_NetCDF/**/*.nc4"
+
+  Snow:
+    display_domain: Snow
+    color: "#319795"
+    native_unit_default: cm
+    unit_evidence: "WabInSAR R_TS_den; native cm"
+    arc_directory: Snow_NetCDF
+    local_globs:
+      - "Snow_NetCDF/**/*.nc"
+      - "Snow_NetCDF/**/*.nc4"
+
+  Galapagos:
+    display_domain: Volcano
+    color: "#c53030"
+    native_unit_default: mm
+    unit_evidence: "MintPy-derived; displacement units=mm"
+    arc_directory: Galapagos_NetCDF
+    local_globs:
+      - "Galapagos_NetCDF/**/*.nc"
+      - "Galapagos/netcdf/**/*.nc"
+
+  Ganzi_Yushu:
+    display_domain: Earthquake
+    color: "#dd6b20"
+    native_unit_default: mm
+    unit_evidence: "MintPy-derived; displacement units=mm"
+    arc_directory: Ganzi_Yushu_NetCDF
+    local_globs:
+      - "Ganzi_Yushu_NetCDF/**/*.nc"
+      - "Ganzi_Yushu/netcdf/**/*.nc"
+
+  Arabia_Yemen_Oman:
+    display_domain: Arid subsidence
+    color: "#b7791f"
+    native_unit_default: mm
+    unit_evidence: "MintPy-derived; displacement units=mm"
+    arc_directory: Arabia_Yemen_Oman_NetCDF
+    local_globs:
+      - "Arabia_Yemen_Oman_NetCDF/**/*.nc"
+      - "Arabia_Yemen_Oman/netcdf/**/*.nc"
+
+  COMET_AHB:
+    display_domain: Multi-hazard
+    color: "#6b46c1"
+    native_unit_default: source_unit
+    unit_evidence: "LiCSBAS cum.h5 normally mm; NetCDF may label source_unit — confirm provenance"
+    arc_directory: COMET_AHB_NetCDF
+    local_globs:
+      - "COMET_AHB_NetCDF/**/*.nc"
+      - "COMET_AHB_netcdf/**/*.nc"
+
+  EGMS:
+    display_domain: Continental mixed
+    color: "#744210"
+    native_unit_default: mm
+    unit_evidence: "EGMS L2B; displacement units=mm"
+    arc_directory: EGMS_Europe_NetCDF
+    local_globs:
+      - "EGMS_Europe_NetCDF/**/*.nc"
+      - "EGMS_Europe/**/*.nc"
+
+# Footprint family labels used in Dataset_extent_geojson_v2
+family_to_corpus:
+  Urban: Urban
+  Delta: Delta
+  Snow: Snow
+  Galapagos: Galapagos
+  Ganzi-Yushu: Ganzi_Yushu
+  Arabia-Yemen-Oman: Arabia_Yemen_Oman
+  COMET AHB: COMET_AHB
+  EGMS Europe: EGMS
+
+# Non-pretraining families — excluded from training coverage by default
+excluded_training_families:
+  - Chile FLATSIM
+  - Coastal WabInSAR
+  - Cascadia
+  - Hong Kong / Los Angeles
+  - Ridgecrest

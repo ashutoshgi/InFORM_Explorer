@@ -1,0 +1,31 @@
+{
+  "name": "inform-fe",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:public-demo": "tsc -b && vite build --mode public-demo",
+    "preview": "vite preview",
+    "preview:public-demo": "vite preview --outDir ../public_demo_site --mode public-demo"
+  },
+  "dependencies": {
+    "maplibre-gl": "^4.7.1",
+    "plotly.js-dist-min": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-plotly.js": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/plotly.js": "^3.0.15",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-plotly.js": "^2.6.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "oxlint": "^1.90.0",
+    "typescript": "~7.0.2",
+    "vite": "^5.4.11"
+  }
+}

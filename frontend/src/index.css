@@ -1,0 +1,4 @@
+/* Base reset handled in App.css; keep index minimal for Vite entry. */
+body {
+  margin: 0;
+}
