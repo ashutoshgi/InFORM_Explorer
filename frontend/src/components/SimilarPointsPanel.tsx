@@ -174,7 +174,7 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
                   paper_bgcolor: 'rgba(0,0,0,0)',
                   plot_bgcolor: 'rgba(255,255,255,0.55)',
                   title: {
-                    text: 'LOS histories (native units; periods may differ)',
+                    text: 'Displacement time series',
                     font: { size: 12 },
                   },
                   legend: { orientation: 'h', y: 1.2 },
