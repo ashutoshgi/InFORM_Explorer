@@ -21,7 +21,6 @@ type Props = {
 export function TimeSeriesPanel({
   selected,
   series,
-  embeddingInfo,
   loading,
   error,
   referenceMode,
