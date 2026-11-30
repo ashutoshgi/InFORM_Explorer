@@ -78,8 +78,7 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
       <section className="analysis-block">
         <h3>Similar points</h3>
         <p className="hint">
-          Click a measurement point to retrieve nearest embeddings (cosine) from a reusable index —
-          not a scan of all 574M rows.
+          Select a location to explore places with similar learned displacement patterns.
         </p>
       </section>
     )
@@ -92,7 +91,7 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
   return (
     <section className="analysis-block">
       <h3>Similar points</h3>
-      <p className="hint caveat">{data?.caveat}</p>
+      <p className="hint">These locations have similar InFORM embeddings. Similarity does not necessarily mean the same physical cause.</p>
 
       <div className="scope-row">
         {SCOPES.map((s) => (
@@ -120,10 +119,6 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
 
       {data && (
         <>
-          <p className="hint">
-            Query cluster {data.query.cluster_id} · unusual distance{' '}
-            {fmt(data.query.unusual_distance_to_centroid)} · scope {data.scope}
-          </p>
           <ul className="neighbor-list">
             {data.neighbors.map((n) => (
               <li key={`${n.product_id}:${n.point_id}`}>
@@ -135,11 +130,7 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
                     onFocusNeighbor(n)
                   }}
                 >
-                  <strong>#{n.rank}</strong> cos {fmt(n.cosine_similarity)} · {n.display_domain} ·{' '}
-                  {n.product_id.split('::').pop()} · pt {n.point_id}
-                  {n.descriptor_distance != null && (
-                    <span className="muted"> · desc Δ {fmt(n.descriptor_distance)}</span>
-                  )}
+                  <strong>#{n.rank}</strong> {n.display_domain} · Similarity {fmt(n.cosine_similarity, 2)}
                 </button>
               </li>
             ))}
@@ -184,31 +175,12 @@ export function SimilarPointsPanel({ selected, onFocusNeighbor, onNeighborsChang
           )}
 
           {active && (
-            <dl className="meta-grid tight">
-              <div>
-                <dt>Neighbor product</dt>
-                <dd>{active.product_id}</dd>
-              </div>
-              <div>
-                <dt>Period</dt>
-                <dd>
-                  {active.date_start || active.series_preview?.first_acquisition} →{' '}
-                  {active.date_end || active.series_preview?.last_acquisition}
-                </dd>
-              </div>
-              <div>
-                <dt>Unit</dt>
-                <dd>
-                  {active.series_preview?.native_unit || active.native_unit_default || '—'}
-                </dd>
-              </div>
-              <div>
-                <dt>Descriptor Δ</dt>
-                <dd>{fmt(active.descriptor_distance ?? null)}</dd>
-              </div>
-            </dl>
+            <p className="hint">
+              Comparison period: {active.date_start || active.series_preview?.first_acquisition || 'unknown'} to{' '}
+              {active.date_end || active.series_preview?.last_acquisition || 'unknown'}.
+              Different datasets can use different displacement units and reference dates; compare trends with care.
+            </p>
           )}
-          {active?.unit_note && <p className="hint">{active.unit_note}</p>}
         </>
       )}
     </section>
