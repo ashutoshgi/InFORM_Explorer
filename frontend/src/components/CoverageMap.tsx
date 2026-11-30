@@ -698,18 +698,14 @@ export function CoverageMap({
 
   const modeLabel =
     overlayMode === 'clusters'
-      ? 'Embedding clusters (MiniBatchKMeans)'
+      ? 'Similar displacement patterns'
       : overlayMode === 'unusual'
-        ? 'Embedding unusualness (within-cluster percentile)'
+        ? 'Less common embedding patterns'
         : overlayMode === 'pca'
-          ? zoom < Z_FOOTPRINT_MIN
-            ? 'Advanced: PCA grid aggregates'
-            : 'Advanced: PCA product/sample colors'
-          : zoom < Z_FOOTPRINT_MIN
-            ? 'Global: domain coverage + product-center density'
-            : zoom < Z_POINTS_MIN
-              ? 'Regional: source-product footprints'
-              : 'Local: sampled measurement points (click to inspect)'
+          ? 'Embedding variation'
+          : zoom < Z_POINTS_MIN
+            ? 'Global and regional coverage'
+            : 'Select a point to view its displacement history'
 
   return (
     <div className="map-stage-inner">
@@ -762,7 +758,7 @@ export function CoverageMap({
             PCA
           </button>
         </div>
-        <div className="zoom-chip">z {zoom.toFixed(1)} · {modeLabel}</div>
+        <div className="zoom-chip">{modeLabel}</div>
       </div>
 
       <aside className="map-legend" aria-label="Map legend">
@@ -778,31 +774,28 @@ export function CoverageMap({
               ))}
             </ul>
             <p className="legend-note">
-              Low zoom: density · Mid: footprints · High (≥{Z_POINTS_MIN}): samples
+              Colors distinguish dataset groups. Zoom in to explore individual locations.
             </p>
           </>
         ) : overlayMode === 'clusters' ? (
           <>
             <h3>Clusters</h3>
             <p className="legend-note">
-              Globally consistent MiniBatchKMeans on a domain-balanced sample. Numeric IDs only —
-              not hazard labels.
+              Colors group similar displacement patterns. They do not identify specific hazards.
             </p>
           </>
         ) : overlayMode === 'unusual' ? (
           <>
             <h3>Unusualness</h3>
             <p className="legend-note">
-              Embedding distance to cluster centroid (within-cluster percentile). Not confirmed
-              deformation or hazard probability.
+              Highlights patterns that are less common in the sampled data. This is not a hazard forecast.
             </p>
           </>
         ) : (
           <>
-            <h3>PCA RGB (advanced)</h3>
+            <h3>Embedding variation</h3>
             <p className="legend-note">
-              Globally consistent PCA → RGB. Prefer Clusters + Similar Points for scientific
-              interpretation.
+              Colors illustrate differences between learned displacement patterns.
             </p>
           </>
         )}
