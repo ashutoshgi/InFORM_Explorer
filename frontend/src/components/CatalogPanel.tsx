@@ -135,7 +135,7 @@ export function CatalogPanel({
   onCorpusChange,
   onZoomToCorpus,
   onFocusLocation,
-  publicDemo = false,
+  publicDemo: _publicDemo = false,
 }: Props) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -240,25 +240,35 @@ export function CatalogPanel({
       </section>
 
       <section className="about-section notes">
-        <h2>About</h2>
+        <h2>About InFORM</h2>
         <p>
-          InFORM Explorer is a scientific atlas of InSAR pretraining coverage. Choose a domain,
-          search for a place, or click map points to inspect LOS displacement histories and
-          embedding structure.
+          InFORM learns patterns from satellite measurements of ground displacement.
+          Its embeddings summarize how the ground moves through time, making it possible
+          to compare observations across different regions.
         </p>
         <p>
-          Overlays show clusters, unusualness, and PCA color from learned temporal representations.
-          Similarity compares embeddings — it does not imply shared hazard mechanism. Domain colors
-          stay in the map legend.
+          Explore the map to view displacement histories, groups of similar patterns,
+          and locations with less common behavior. These patterns do not by themselves
+          identify the physical cause of deformation or indicate hazard probability.
+        </p>
+        <h2>Research applications</h2>
+        <p>
+          The InFORM research examines displacement reconstruction, gap filling,
+          forecasting, and the use of learned representations in deformation and
+          hazard-related analyses.
         </p>
         <p>
-          For full point inspection and nearest-neighbor search, run the local Explorer and download
-          the Float16 archive from Hugging Face (
-          <code>ashutoshgi/inform-global-embeddings_v1</code>
-          ).
-          {publicDemo
-            ? ' This hosted map is a lightweight coverage browser; only selected histories are preloaded.'
-            : ' Map samples here are a deterministic subset for browsing.'}
+          The public map displays selected observations. Researchers can access the
+          complete embedding dataset and locally installed Explorer for further analysis.
+        </p>
+        <p>
+          <a href="https://github.com/ashutoshgi/InFORM_Explorer" target="_blank" rel="noreferrer">
+            Explorer source and local setup
+          </a>
+          {' · '}
+          <a href="https://huggingface.co/datasets/ashutoshgi/inform-global-embeddings_v1" target="_blank" rel="noreferrer">
+            Embedding dataset
+          </a>
         </p>
       </section>
     </aside>
