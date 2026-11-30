@@ -131,7 +131,11 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
       {explain && (
         <div className="explain-panel">
           <h3>{explain.title}</h3>
-          <p>{explain.summary}</p>
+          <p>
+            An embedding is a compact numerical description of a displacement history.
+            InFORM compares these learned descriptions to highlight similar patterns,
+            including patterns observed in different geographic regions.
+          </p>
           <p>Patterns can be compared across regions, but similar embeddings do not necessarily indicate the same deformation mechanism.</p>
         </div>
       )}
