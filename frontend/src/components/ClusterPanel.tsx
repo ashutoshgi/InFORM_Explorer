@@ -21,7 +21,6 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
       interpretation_note?: string
     }>
   >([])
-  const [rationale, setRationale] = useState('')
   const [detail, setDetail] = useState<Record<string, unknown> | null>(null)
   const [explain, setExplain] = useState<{
     title: string
@@ -34,7 +33,6 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
     fetchClusters()
       .then((res) => {
         setClusters(res.clusters)
-        setRationale(res.selection_rationale || '')
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)))
     fetchExplain()
@@ -66,10 +64,9 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
     <section className="analysis-block">
       <h3>Embedding clusters</h3>
       {error && <p className="error">{error}</p>}
-      {rationale && <p className="hint">{rationale}</p>}
       <p className="hint">
-        Numeric IDs only — not auto-labeled as hazards. Inspect representative LOS histories before
-        assigning descriptive names.
+        Each color represents a group of similar learned displacement patterns.
+        The groups are not labels for specific hazards.
       </p>
 
       <ul className="cluster-list">
@@ -83,7 +80,7 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
               }
             >
               <span className="swatch" style={{ background: c.color }} />
-              {c.label} · n={c.population_in_sample.toLocaleString()}
+              Group {c.cluster_id + 1} · {c.population_in_sample.toLocaleString()} locations
             </button>
           </li>
         ))}
@@ -91,27 +88,13 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
 
       {detail && (
         <div className="cluster-detail">
-          <p className="hint">{String(detail.interpretation_note || '')}</p>
-          <p className="hint">
-            Domain mix:{' '}
-            {Object.entries((detail.domain_mix as Record<string, number>) || {})
-              .map(([d, n]) => `${d} ${n}`)
-              .join(' · ')}
-          </p>
+          <p className="hint">Examples of displacement histories from this group.</p>
           {reps.slice(0, 4).map((rep, i) => {
             const series = (rep.series as Array<{ date: string; displacement: number | null }>) || []
-            const desc = (rep.descriptors as Record<string, number | null>) || {}
             return (
               <div key={`${rep.product_id}:${rep.point_id}`} className="rep-card">
                 <p className="hint">
-                  Rep {i + 1}: {String(rep.display_domain)} · {String(rep.product_id)} · pt{' '}
-                  {String(rep.point_id)}
-                  {desc.los_velocity_per_year != null && (
-                    <> · vel {Number(desc.los_velocity_per_year).toFixed(2)} /yr</>
-                  )}
-                  {desc.net_displacement != null && (
-                    <> · net {Number(desc.net_displacement).toFixed(2)}</>
-                  )}
+                  Example {i + 1} · {String(rep.display_domain)}
                 </p>
                 {series.length > 0 && (
                   <Plot
@@ -149,11 +132,7 @@ export function ClusterPanel({ selectedClusterId, onSelectCluster }: Props) {
         <div className="explain-panel">
           <h3>{explain.title}</h3>
           <p>{explain.summary}</p>
-          <ul>
-            {explain.bullets.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
+          <p>Patterns can be compared across regions, but similar embeddings do not necessarily indicate the same deformation mechanism.</p>
         </div>
       )}
     </section>
