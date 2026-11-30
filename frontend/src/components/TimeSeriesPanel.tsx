@@ -153,7 +153,7 @@ export function TimeSeriesPanel({
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(255,255,255,0.55)',
                 title: {
-                  text: `LOS displacement (${series.display_unit})`,
+                  text: 'LOS displacement',
                   font: { size: 13, family: 'IBM Plex Sans, sans-serif' },
                 },
                 xaxis: { title: 'Acquisition date', showgrid: true, gridcolor: '#d9e2ec' },
