@@ -781,14 +781,14 @@ export function CoverageMap({
           <>
             <h3>Clusters</h3>
             <p className="legend-note">
-              Colors group similar displacement patterns. They do not identify specific hazards.
+              Colors represent groups of similar displacement patterns.
             </p>
           </>
         ) : overlayMode === 'unusual' ? (
           <>
             <h3>Unusualness</h3>
             <p className="legend-note">
-              Highlights patterns that are less common in the sampled data. This is not a hazard forecast.
+              Highlights less common displacement patterns.
             </p>
           </>
         ) : (
