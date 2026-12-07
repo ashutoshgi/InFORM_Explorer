@@ -4,9 +4,6 @@ Scientific atlas for InFORM InSAR pretraining coverage: map footprints, embeddin
 
 - **Hosted map (lightweight):** https://inform-explorer.pages.dev/
 - **Embeddings (Float16 archive):** https://huggingface.co/datasets/ashutoshgi/inform-global-embeddings_v1
-- **Sharing options (advisor, private vs public):** see [`docs/SHARING_WITH_ADVISOR.md`](docs/SHARING_WITH_ADVISOR.md)
-
-This repo is **read-only** toward NetCDF / embedding archives. Derived files go under `data/derived/` only.
 
 ## What you need
 
@@ -53,12 +50,6 @@ cd frontend && npm install && npm run dev
 
 Open http://127.0.0.1:5173
 
-## Scientific caveats
-
-- Map points are a deterministic sample, not the full archive.
-- Nearby / similar embeddings do **not** imply shared hazard mechanism.
-- Hosted Cloudflare build only includes selected precomputed histories; it never invents values.
-- Units: follow product metadata (mm vs cm); display conversion is plot-only.
 
 ## Repo layout
 
@@ -72,15 +63,3 @@ InFORM_Explorer/
   data/derived/     # local writable outputs (not the 99 GB archive)
   public_demo_site/ # static Cloudflare build (optional to regenerate)
 ```
-
-## Cloudflare static demo
-
-```bash
-python pipelines/build_public_demo.py
-cd frontend && npm run build:public-demo
-# deploy: npx wrangler pages deploy public_demo_site --project-name=inform-explorer
-```
-
-## License / release
-
-Do not publish NetCDF corpora, checkpoints, or private paths. Confirm with collaborators before making the GitHub repo or HF dataset public.
