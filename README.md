@@ -1,6 +1,6 @@
 # InFORM Explorer
 
-Scientific atlas for InFORM InSAR pretraining coverage: map footprints, embedding overlays (PCA / clusters / unusualness), and point-level LOS histories from original NetCDF when available.
+Scientific atlas for InFORM InSAR pretraining coverage: map footprints, embedding overlays (PCA / clusters / unusualness), and point-level LOS histories for available datasets.
 
 - **Hosted map (lightweight):** https://inform-explorer.pages.dev/
 - **Embeddings (Float16 archive):** https://huggingface.co/datasets/ashutoshgi/inform-global-embeddings_v1
@@ -9,7 +9,6 @@ Scientific atlas for InFORM InSAR pretraining coverage: map footprints, embeddin
 
 | Goal | Need |
 |---|---|
-| Browse hosted coverage map | Just open the Cloudflare link |
 | Run Explorer locally with clusters / similar points | This repo + HF embeddings download |
 | Arbitrary NetCDF time series | Also a local `DATA_ROOT` with source NetCDF products |
 
