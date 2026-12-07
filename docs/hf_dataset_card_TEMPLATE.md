@@ -27,16 +27,6 @@ size_categories:
 - Embedding dimension: **128**, dtype: **float16**
 - Storage: HDF5 with gzip+shuffle
 
-Corpus folders (examples):
-
-- `Urban_NetCDF/`
-- `Delta_NetCDF/`
-- `Snow_NetCDF/`
-- `Galapagos_NetCDF/`
-- `Ganzi_Yushu_NetCDF/`
-- `Arabia_Yemen_Oman_NetCDF/`
-- `COMET_AHB_NetCDF/`
-- `EGMS_Europe_NetCDF/`
 
 ## Download
 
