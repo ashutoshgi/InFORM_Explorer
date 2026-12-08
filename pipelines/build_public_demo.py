@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build a static public-demo data pack (no NetCDF/HDF5, no private paths).
+"""Build a static visualization data package (no NetCDF/HDF5 or private paths).
 
-Writes under InFORM_Explorer/public_demo_site/ (Cloudflare Pages-ready after
-frontend build). Does not publish or deploy.
+Writes under InFORM_Explorer/public_demo_site/ for optional static hosting.
+Does not publish or deploy.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def _sanitize_product(p: Dict[str, Any]) -> Dict[str, Any]:
         # Explicitly omit absolute source_file / workstation paths.
         "source_file": None,
         "source_exists": False,
-        "demo_note": "Source NetCDF paths are omitted in the public demo pack.",
+        "demo_note": "Original InSAR source files are not included.",
     }
     return out
 
@@ -193,8 +193,8 @@ def _pick_demo_histories(settings) -> List[Dict[str, Any]]:
                 "reference_mode": "first_finite",
                 "series": payload.get("series"),
                 "notes": [
-                    "Precomputed from the original NetCDF for the public demo.",
-                    "Arbitrary point inspection requires the local research deployment.",
+                    "Based on original InSAR observations.",
+                    "Additional observations can be explored using the locally installed application.",
                 ],
                 # No absolute path
                 "source_file": None,
@@ -233,8 +233,8 @@ def build(out_dir: Path) -> Dict[str, Any]:
     ]
     summary["notes"].insert(
         0,
-        "Public demo pack: precomputed coverage and selected real histories only. "
-        "Full NetCDF/HDF5 inspection is available in the local research build.",
+        "This visualization includes selected displacement histories. "
+        "Additional point histories can be explored locally with the corresponding source data.",
     )
     summary["demo_mode"] = True
     summary["generated_at"] = datetime.now(timezone.utc).isoformat()
@@ -302,10 +302,10 @@ def build(out_dir: Path) -> Dict[str, Any]:
             "with actual observations."
         ),
         "bullets": [
-            "This public demo serves precomputed coverage, clusters, and selected real histories.",
-            "Arbitrary NetCDF point inspection and live nearest-neighbor search require the local research build.",
-            "Cluster IDs are numeric pending scientific interpretation of representative histories.",
-            "Unusualness is embedding-space distance to a cluster centroid — not hazard probability.",
+            "This visualization includes geographic coverage, embedding clusters, and selected displacement histories.",
+            "Additional displacement histories and embedding comparisons are available in the local application.",
+            "Cluster colors group similar learned temporal patterns.",
+            "Unusualness highlights less common learned temporal patterns.",
         ],
         "demo_mode": True,
     }
@@ -416,8 +416,8 @@ def build(out_dir: Path) -> Dict[str, Any]:
         ],
         "limitations": [
             "Does not include the 99 GB Float16 embedding archive or original NetCDF products.",
-            "Point inspector works only for precomputed demo histories; other points show an explicit limitation message.",
-            "Similar-points and live HDF5 queries are disabled in public-demo mode.",
+            "Displacement histories are available for selected locations.",
+            "Full embedding search requires the locally installed application and dataset.",
         ],
         "data_files": sorted(p.name for p in data_dir.iterdir() if p.is_file()),
     }
