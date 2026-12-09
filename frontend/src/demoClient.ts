@@ -1,4 +1,4 @@
-/** Static public-demo data client (relative URLs; no localhost / private APIs). */
+/** Static visualization data client using relative URLs. */
 
 import type {
   CatalogSummary,
@@ -18,7 +18,7 @@ async function getJson<T>(rel: string): Promise<T> {
   const url = dataUrl(rel)
   const res = await fetch(url)
   if (!res.ok) {
-    throw new Error(`Demo data missing: ${rel} (${res.status})`)
+    throw new Error(`Visualization data unavailable: ${rel} (${res.status})`)
   }
   return res.json() as Promise<T>
 }
@@ -146,7 +146,7 @@ export async function demoFetchTimeSeries(
   if (!index.keys.includes(key)) {
     throw Object.assign(
       new Error(
-        `No displacement history is loaded for ${product_id} point ${point_id} in this hosted build. ${index.limitation} For arbitrary points, run the local Explorer with NetCDF sources.`,
+        `A displacement history is not available for this location. Additional locations can be explored with the locally installed application and source observations.`,
       ),
       { demoLimitation: true },
     )
@@ -157,7 +157,7 @@ export async function demoFetchTimeSeries(
     product_id: String(hist.product_id),
     corpus_id: String(hist.corpus_id),
     display_domain: String(hist.display_domain),
-    source_file: '(omitted in public demo — local research build retains NetCDF paths)',
+    source_file: '',
     point_id: Number(hist.point_id),
     longitude: Number(hist.longitude),
     latitude: Number(hist.latitude),
@@ -180,7 +180,7 @@ export async function demoFetchTimeSeries(
 export async function demoFetchSimilar(): Promise<SimilarResponse> {
   throw Object.assign(
     new Error(
-      'Nearest-neighbor search is not available in this hosted build. Run the local Explorer with the Float16 archive from Hugging Face (ashutoshgi/inform-global-embeddings_v1).',
+      'To explore similar displacement patterns, run the locally installed Explorer with the embedding dataset.',
     ),
     { demoLimitation: true },
   )
