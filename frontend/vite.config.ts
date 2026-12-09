@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   const publicDemo = mode === 'public-demo'
   return {
     plugins: [react()],
-    // Relative asset URLs for Cloudflare Pages (and local file:// / nested paths).
+    // Relative asset URLs support static hosting and nested paths.
     base: publicDemo ? './' : '/',
     optimizeDeps: {
       include: ['maplibre-gl'],
