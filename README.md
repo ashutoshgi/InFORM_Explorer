@@ -113,4 +113,23 @@ npm run build
 
 [InFORM model and code](https://github.com/ashutoshgi/InFORM) · [Global embedding dataset](https://huggingface.co/datasets/ashutoshgi/inform-global-embeddings_v1)
 
-Citation and licensing details will be provided with the versioned public release. Source InSAR data retain their original access and attribution conditions.
+## License and citation
+
+InFORM Explorer is distributed under the MIT License. See the LICENSE file for details.
+
+The InFORM foundation model and global embedding dataset are distributed separately under their respective licenses. Original InSAR products retain the access, attribution and redistribution conditions of their respective providers.
+
+If you use InFORM Explorer in scientific research, please cite:
+
+Tiwari, A., Shirzaei, M., et al. (2026). InFORM: InSAR Foundation Model for Observation and Risk Monitoring.
+
+## Acknowledgements
+
+InFORM Explorer was developed as part of the InFORM research framework at Virginia Tech, supported by the U.S. Department of Energy, Office of Science, Basic Energy Sciences, Geosciences Program, under Award No. DE-SC0021956.
+
+We acknowledge the original satellite data providers, InSAR processing teams and developers of the open-source software used in this application.
+
+## Related resources
+
+- InFORM model and source code: https://github.com/ashutoshgi/InFORM
+- Global InFORM embeddings: https://huggingface.co/datasets/ashutoshgi/inform-global-embeddings_v1
